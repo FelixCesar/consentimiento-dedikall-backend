@@ -6,7 +6,7 @@ import { HydratedDocument } from 'mongoose';
 export type DatoDocument = HydratedDocument<Dato>;
 
 @Schema({ 
-  timestamps: true, // Esto crea createdAt y updatedAt automáticamente
+  timestamps: true,
   collection: 'datos' 
 })
 export class Dato {
@@ -19,7 +19,7 @@ export class Dato {
   @Prop({ required: true })
   telefono: string;
 
-  @Prop({ required: true, unique: true })
+  @Prop({ required: true }) // Eliminado 'unique: true'
   email: string;
 
   @Prop({ required: true, default: false })
@@ -34,11 +34,9 @@ export class Dato {
   @Prop()
   userAgent: string;
 
-  // Estas propiedades existen por timestamps: true
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 export const DatoSchema = SchemaFactory.createForClass(Dato);
-DatoSchema.index({ email: 1 });
 DatoSchema.index({ createdAt: -1 });

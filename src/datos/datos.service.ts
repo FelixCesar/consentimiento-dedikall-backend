@@ -1,5 +1,5 @@
 // src/datos/datos.service.ts
-import { Injectable, ConflictException, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Dato, DatoDocument } from './schemas/dato.schema';
@@ -14,13 +14,7 @@ export class DatosService {
   ) {}
 
   async create(createDatoDto: CreateDatoDto, req: Request): Promise<DatoDocument> {
-    // Verificar si el email ya existe
-    const existeEmail = await this.datoModel.findOne({ email: createDatoDto.email });
-    if (existeEmail) {
-      throw new ConflictException('El email ya está registrado');
-    }
 
-    // Validar consentimiento
     if (!createDatoDto.consiento) {
       throw new BadRequestException('Debe dar su consentimiento');
     }
@@ -54,7 +48,8 @@ export class DatosService {
     }
   }
 
-  async findByEmail(email: string): Promise<DatoDocument | null> {
-    return this.datoModel.findOne({ email }).exec();
+  async findByEmail(email: string): Promise<DatoDocument[]> {
+    // Modificado para devolver un array de documentos
+    return this.datoModel.find({ email }).sort({ createdAt: -1 }).exec();
   }
 }

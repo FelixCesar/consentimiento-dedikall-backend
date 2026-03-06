@@ -78,16 +78,16 @@ export class DatosController {
 
   @Get('email/:email')
   async findByEmail(@Param('email') email: string) {
-    const dato = await this.datosService.findByEmail(email) as DatoRaw | null;
+    const datos = await this.datosService.findByEmail(email) as DatoRaw[];
     
-    if (!dato) {
+    if (!datos || datos.length === 0) {
       return {
         message: 'No se encontraron datos para este email',
-        data: null,
+        data: [],
       };
     }
 
-    const response: DatoResponseDto = {
+    const response: DatoResponseDto[] = datos.map(dato => ({
       id: dato._id.toString(),
       nombre: dato.nombre,
       apellido: dato.apellido,
@@ -97,9 +97,10 @@ export class DatosController {
       aceptoComunicaciones: dato.aceptoComunicaciones,
       createdAt: dato.createdAt,
       url: `http://localhost:4200/datos/${dato._id.toString()}`,
-    };
+    }));
 
     return {
+      count: response.length,
       data: response,
     };
   }

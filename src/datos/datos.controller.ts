@@ -24,7 +24,7 @@ export class DatosController {
       consiento: dato.consiento,
       aceptoComunicaciones: dato.aceptoComunicaciones,
       createdAt: dato.createdAt,
-      url: `http://localhost:4200/datos/${dato._id.toString()}`,
+      url: `https://consentimiento-dedikall-backend.vercel.app/datos/${dato._id.toString()}`,
     };
 
     return {
